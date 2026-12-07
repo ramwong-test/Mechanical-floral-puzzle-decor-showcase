@@ -30,7 +30,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site (repo root: index + bundle + fonts + models)
+      - name: "Upload site — index, bundle, fonts, models"
         uses: actions/upload-pages-artifact@v3
         with:
           path: .

@@ -6,7 +6,7 @@
 <title>Mechanical Floral Puzzle — Assembly Bench</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🌸</text></svg>">
 <link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./styles.css?v=23">
+<link rel="stylesheet" href="./styles.css?v=24">
 </head>
 <body>
   <div id="loading">
@@ -113,6 +113,17 @@
 
   <div id="potMenu" role="listbox" aria-label="Choose pot" hidden></div>
   <div id="pieceMenu" role="listbox" aria-label="Choose piece" hidden></div>
+
+  <div id="confirmModal" hidden>
+    <div class="rule-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Switch Pot</h2>
+      <p class="confirm-text">The current assembly on the pot will be cleared. Switch anyway?</p>
+      <div class="confirm-actions">
+        <button id="btnConfirmCancel" class="solid-btn cancel">Cancel</button>
+        <button id="btnConfirmOk" class="solid-btn">Switch</button>
+      </div>
+    </div>
+  </div>
 
   <div id="ruleModal" hidden>
     <div class="rule-card" role="dialog" aria-modal="true" aria-labelledby="ruleTitle">

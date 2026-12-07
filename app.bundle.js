@@ -4628,8 +4628,8 @@
       _childaddedEvent.child = null;
       return this;
     }
-    getObjectById(id) {
-      return this.getObjectByProperty("id", id);
+    getObjectById(id2) {
+      return this.getObjectByProperty("id", id2);
     }
     getObjectByName(name) {
       return this.getObjectByProperty("name", name);
@@ -11337,8 +11337,8 @@
     }
   }
   var SingleUniform = class {
-    constructor(id, activeInfo, addr) {
-      this.id = id;
+    constructor(id2, activeInfo, addr) {
+      this.id = id2;
       this.addr = addr;
       this.cache = [];
       this.type = activeInfo.type;
@@ -11346,8 +11346,8 @@
     }
   };
   var PureArrayUniform = class {
-    constructor(id, activeInfo, addr) {
-      this.id = id;
+    constructor(id2, activeInfo, addr) {
+      this.id = id2;
       this.addr = addr;
       this.cache = [];
       this.type = activeInfo.type;
@@ -11356,8 +11356,8 @@
     }
   };
   var StructuredUniform = class {
-    constructor(id) {
-      this.id = id;
+    constructor(id2) {
+      this.id = id2;
       this.seq = [];
       this.map = {};
     }
@@ -11379,17 +11379,17 @@
     RePathPart.lastIndex = 0;
     while (true) {
       const match = RePathPart.exec(path), matchEnd = RePathPart.lastIndex;
-      let id = match[1];
+      let id2 = match[1];
       const idIsIndex = match[2] === "]", subscript = match[3];
-      if (idIsIndex) id = id | 0;
+      if (idIsIndex) id2 = id2 | 0;
       if (subscript === void 0 || subscript === "[" && matchEnd + 2 === pathLength) {
-        addUniform(container, subscript === void 0 ? new SingleUniform(id, activeInfo, addr) : new PureArrayUniform(id, activeInfo, addr));
+        addUniform(container, subscript === void 0 ? new SingleUniform(id2, activeInfo, addr) : new PureArrayUniform(id2, activeInfo, addr));
         break;
       } else {
         const map = container.map;
-        let next = map[id];
+        let next = map[id2];
         if (next === void 0) {
-          next = new StructuredUniform(id);
+          next = new StructuredUniform(id2);
           addUniform(container, next);
         }
         container = next;
@@ -13451,8 +13451,8 @@
     function onMaterialDispose(event) {
       const material = event.target;
       material.removeEventListener("dispose", onMaterialDispose);
-      for (const id in _materialCache) {
-        const cache = _materialCache[id];
+      for (const id2 in _materialCache) {
+        const cache = _materialCache[id2];
         const uuid = event.target.uuid;
         if (uuid in cache) {
           const shadowMaterial = cache[uuid];
@@ -13735,16 +13735,16 @@
     setCullFace(CullFaceBack);
     enable(gl.CULL_FACE);
     setBlending(NoBlending);
-    function enable(id) {
-      if (enabledCapabilities[id] !== true) {
-        gl.enable(id);
-        enabledCapabilities[id] = true;
+    function enable(id2) {
+      if (enabledCapabilities[id2] !== true) {
+        gl.enable(id2);
+        enabledCapabilities[id2] = true;
       }
     }
-    function disable(id) {
-      if (enabledCapabilities[id] !== false) {
-        gl.disable(id);
-        enabledCapabilities[id] = false;
+    function disable(id2) {
+      if (enabledCapabilities[id2] !== false) {
+        gl.disable(id2);
+        enabledCapabilities[id2] = false;
       }
     }
     function bindFramebuffer(target, framebuffer) {
@@ -16814,8 +16814,8 @@ void main() {
       delete updateList[uniformsGroup.id];
     }
     function dispose() {
-      for (const id in buffers) {
-        gl.deleteBuffer(buffers[id]);
+      for (const id2 in buffers) {
+        gl.deleteBuffer(buffers[id2]);
       }
       allocatedBindingPoints = [];
       buffers = {};
@@ -30410,6 +30410,7 @@ void main() {
   }
 
   // catalog.js
+  var MODEL_STAMP = "2026-12-07T03:56:53.682Z";
   var CATALOG = [
     {
       "id": "pot_1",
@@ -30432,6 +30433,26 @@ void main() {
       "path": "Pot/pot_4.glb"
     },
     {
+      "id": "pot_5",
+      "kind": "pot",
+      "path": "Pot/pot_5.glb"
+    },
+    {
+      "id": "pot_6",
+      "kind": "pot",
+      "path": "Pot/pot_6.glb"
+    },
+    {
+      "id": "pot_7",
+      "kind": "pot",
+      "path": "Pot/pot_7.glb"
+    },
+    {
+      "id": "pot_8",
+      "kind": "pot",
+      "path": "Pot/pot_8.glb"
+    },
+    {
       "id": "stem_1A_0",
       "kind": "stem",
       "group": "A",
@@ -30441,112 +30462,229 @@ void main() {
       "path": "Stem/A/stem_1A_0.glb"
     },
     {
-      "id": "stem_1A_15_L",
+      "id": "stem_1A_15L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 15,
       "side": "L",
-      "path": "Stem/A/stem_1A_15_L.glb"
+      "path": "Stem/A/stem_1A_15L.glb"
     },
     {
-      "id": "stem_1A_15_R",
+      "id": "stem_1A_15R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 15,
       "side": "R",
-      "path": "Stem/A/stem_1A_15_R.glb"
+      "path": "Stem/A/stem_1A_15R.glb"
     },
     {
-      "id": "stem_1A_30_L",
+      "id": "stem_1A_30L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 30,
       "side": "L",
-      "path": "Stem/A/stem_1A_30_L.glb"
+      "path": "Stem/A/stem_1A_30L.glb"
     },
     {
-      "id": "stem_1A_30_R",
+      "id": "stem_1A_30R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 30,
       "side": "R",
-      "path": "Stem/A/stem_1A_30_R.glb"
+      "path": "Stem/A/stem_1A_30R.glb"
     },
     {
-      "id": "stem_1A_45_L",
+      "id": "stem_1A_45L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 45,
       "side": "L",
-      "path": "Stem/A/stem_1A_45_L.glb"
+      "path": "Stem/A/stem_1A_45L.glb"
     },
     {
-      "id": "stem_1A_45_R",
+      "id": "stem_1A_45R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 45,
       "side": "R",
-      "path": "Stem/A/stem_1A_45_R.glb"
+      "path": "Stem/A/stem_1A_45R.glb"
     },
     {
-      "id": "stem_1A_60_L",
+      "id": "stem_1A_60L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 60,
       "side": "L",
-      "path": "Stem/A/stem_1A_60_L.glb"
+      "path": "Stem/A/stem_1A_60L.glb"
     },
     {
-      "id": "stem_1A_60_R",
+      "id": "stem_1A_60R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 60,
       "side": "R",
-      "path": "Stem/A/stem_1A_60_R.glb"
+      "path": "Stem/A/stem_1A_60R.glb"
     },
     {
-      "id": "stem_1A_75_L",
+      "id": "stem_1A_75L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 75,
       "side": "L",
-      "path": "Stem/A/stem_1A_75_L.glb"
+      "path": "Stem/A/stem_1A_75L.glb"
     },
     {
-      "id": "stem_1A_75_R",
+      "id": "stem_1A_75R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 75,
       "side": "R",
-      "path": "Stem/A/stem_1A_75_R.glb"
+      "path": "Stem/A/stem_1A_75R.glb"
     },
     {
-      "id": "stem_1A_90_L",
+      "id": "stem_1A_90L",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 90,
       "side": "L",
-      "path": "Stem/A/stem_1A_90_L.glb"
+      "path": "Stem/A/stem_1A_90L.glb"
     },
     {
-      "id": "stem_1A_90_R",
+      "id": "stem_1A_90R",
       "kind": "stem",
       "group": "A",
       "len": 1,
       "angle": 90,
       "side": "R",
-      "path": "Stem/A/stem_1A_90_R.glb"
+      "path": "Stem/A/stem_1A_90R.glb"
+    },
+    {
+      "id": "stem_2A_0",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/A/stem_2A_0.glb"
+    },
+    {
+      "id": "stem_2A_15L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/A/stem_2A_15L.glb"
+    },
+    {
+      "id": "stem_2A_15R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/A/stem_2A_15R.glb"
+    },
+    {
+      "id": "stem_2A_30L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/A/stem_2A_30L.glb"
+    },
+    {
+      "id": "stem_2A_30R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/A/stem_2A_30R.glb"
+    },
+    {
+      "id": "stem_2A_45L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/A/stem_2A_45L.glb"
+    },
+    {
+      "id": "stem_2A_45R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/A/stem_2A_45R.glb"
+    },
+    {
+      "id": "stem_2A_60L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/A/stem_2A_60L.glb"
+    },
+    {
+      "id": "stem_2A_60R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/A/stem_2A_60R.glb"
+    },
+    {
+      "id": "stem_2A_75L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/A/stem_2A_75L.glb"
+    },
+    {
+      "id": "stem_2A_75R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/A/stem_2A_75R.glb"
+    },
+    {
+      "id": "stem_2A_90L",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/A/stem_2A_90L.glb"
+    },
+    {
+      "id": "stem_2A_90R",
+      "kind": "stem",
+      "group": "A",
+      "len": 2,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/A/stem_2A_90R.glb"
     },
     {
       "id": "stem_3A_0",
@@ -30558,112 +30696,346 @@ void main() {
       "path": "Stem/A/stem_3A_0.glb"
     },
     {
-      "id": "stem_3A_15_L",
+      "id": "stem_3A_15L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 15,
       "side": "L",
-      "path": "Stem/A/stem_3A_15_L.glb"
+      "path": "Stem/A/stem_3A_15L.glb"
     },
     {
-      "id": "stem_3A_15_R",
+      "id": "stem_3A_15R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 15,
       "side": "R",
-      "path": "Stem/A/stem_3A_15_R.glb"
+      "path": "Stem/A/stem_3A_15R.glb"
     },
     {
-      "id": "stem_3A_30_L",
+      "id": "stem_3A_30L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 30,
       "side": "L",
-      "path": "Stem/A/stem_3A_30_L.glb"
+      "path": "Stem/A/stem_3A_30L.glb"
     },
     {
-      "id": "stem_3A_30_R",
+      "id": "stem_3A_30R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 30,
       "side": "R",
-      "path": "Stem/A/stem_3A_30_R.glb"
+      "path": "Stem/A/stem_3A_30R.glb"
     },
     {
-      "id": "stem_3A_45_L",
+      "id": "stem_3A_45L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 45,
       "side": "L",
-      "path": "Stem/A/stem_3A_45_L.glb"
+      "path": "Stem/A/stem_3A_45L.glb"
     },
     {
-      "id": "stem_3A_45_R",
+      "id": "stem_3A_45R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 45,
       "side": "R",
-      "path": "Stem/A/stem_3A_45_R.glb"
+      "path": "Stem/A/stem_3A_45R.glb"
     },
     {
-      "id": "stem_3A_60_L",
+      "id": "stem_3A_60L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 60,
       "side": "L",
-      "path": "Stem/A/stem_3A_60_L.glb"
+      "path": "Stem/A/stem_3A_60L.glb"
     },
     {
-      "id": "stem_3A_60_R",
+      "id": "stem_3A_60R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 60,
       "side": "R",
-      "path": "Stem/A/stem_3A_60_R.glb"
+      "path": "Stem/A/stem_3A_60R.glb"
     },
     {
-      "id": "stem_3A_75_L",
+      "id": "stem_3A_75L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 75,
       "side": "L",
-      "path": "Stem/A/stem_3A_75_L.glb"
+      "path": "Stem/A/stem_3A_75L.glb"
     },
     {
-      "id": "stem_3A_75_R",
+      "id": "stem_3A_75R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 75,
       "side": "R",
-      "path": "Stem/A/stem_3A_75_R.glb"
+      "path": "Stem/A/stem_3A_75R.glb"
     },
     {
-      "id": "stem_3A_90_L",
+      "id": "stem_3A_90L",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 90,
       "side": "L",
-      "path": "Stem/A/stem_3A_90_L.glb"
+      "path": "Stem/A/stem_3A_90L.glb"
     },
     {
-      "id": "stem_3A_90_R",
+      "id": "stem_3A_90R",
       "kind": "stem",
       "group": "A",
       "len": 3,
       "angle": 90,
       "side": "R",
-      "path": "Stem/A/stem_3A_90_R.glb"
+      "path": "Stem/A/stem_3A_90R.glb"
+    },
+    {
+      "id": "stem_4A_0",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/A/stem_4A_0.glb"
+    },
+    {
+      "id": "stem_4A_15L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/A/stem_4A_15L.glb"
+    },
+    {
+      "id": "stem_4A_15R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/A/stem_4A_15R.glb"
+    },
+    {
+      "id": "stem_4A_30L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/A/stem_4A_30L.glb"
+    },
+    {
+      "id": "stem_4A_30R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/A/stem_4A_30R.glb"
+    },
+    {
+      "id": "stem_4A_45L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/A/stem_4A_45L.glb"
+    },
+    {
+      "id": "stem_4A_45R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/A/stem_4A_45R.glb"
+    },
+    {
+      "id": "stem_4A_60L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/A/stem_4A_60L.glb"
+    },
+    {
+      "id": "stem_4A_60R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/A/stem_4A_60R.glb"
+    },
+    {
+      "id": "stem_4A_75L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/A/stem_4A_75L.glb"
+    },
+    {
+      "id": "stem_4A_75R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/A/stem_4A_75R.glb"
+    },
+    {
+      "id": "stem_4A_90L",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/A/stem_4A_90L.glb"
+    },
+    {
+      "id": "stem_4A_90R",
+      "kind": "stem",
+      "group": "A",
+      "len": 4,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/A/stem_4A_90R.glb"
+    },
+    {
+      "id": "stem_5A_0",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/A/stem_5A_0.glb"
+    },
+    {
+      "id": "stem_5A_15L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/A/stem_5A_15L.glb"
+    },
+    {
+      "id": "stem_5A_15R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/A/stem_5A_15R.glb"
+    },
+    {
+      "id": "stem_5A_30L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/A/stem_5A_30L.glb"
+    },
+    {
+      "id": "stem_5A_30R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/A/stem_5A_30R.glb"
+    },
+    {
+      "id": "stem_5A_45L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/A/stem_5A_45L.glb"
+    },
+    {
+      "id": "stem_5A_45R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/A/stem_5A_45R.glb"
+    },
+    {
+      "id": "stem_5A_60L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/A/stem_5A_60L.glb"
+    },
+    {
+      "id": "stem_5A_60R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/A/stem_5A_60R.glb"
+    },
+    {
+      "id": "stem_5A_75L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/A/stem_5A_75L.glb"
+    },
+    {
+      "id": "stem_5A_75R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/A/stem_5A_75R.glb"
+    },
+    {
+      "id": "stem_5A_90L",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/A/stem_5A_90L.glb"
+    },
+    {
+      "id": "stem_5A_90R",
+      "kind": "stem",
+      "group": "A",
+      "len": 5,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/A/stem_5A_90R.glb"
     },
     {
       "id": "stem_1B_0",
@@ -30675,112 +31047,229 @@ void main() {
       "path": "Stem/B/stem_1B_0.glb"
     },
     {
-      "id": "stem_1B_15_L",
+      "id": "stem_1B_15L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 15,
       "side": "L",
-      "path": "Stem/B/stem_1B_15_L.glb"
+      "path": "Stem/B/stem_1B_15L.glb"
     },
     {
-      "id": "stem_1B_15_R",
+      "id": "stem_1B_15R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 15,
       "side": "R",
-      "path": "Stem/B/stem_1B_15_R.glb"
+      "path": "Stem/B/stem_1B_15R.glb"
     },
     {
-      "id": "stem_1B_30_L",
+      "id": "stem_1B_30L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 30,
       "side": "L",
-      "path": "Stem/B/stem_1B_30_L.glb"
+      "path": "Stem/B/stem_1B_30L.glb"
     },
     {
-      "id": "stem_1B_30_R",
+      "id": "stem_1B_30R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 30,
       "side": "R",
-      "path": "Stem/B/stem_1B_30_R.glb"
+      "path": "Stem/B/stem_1B_30R.glb"
     },
     {
-      "id": "stem_1B_45_L",
+      "id": "stem_1B_45L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 45,
       "side": "L",
-      "path": "Stem/B/stem_1B_45_L.glb"
+      "path": "Stem/B/stem_1B_45L.glb"
     },
     {
-      "id": "stem_1B_45_R",
+      "id": "stem_1B_45R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 45,
       "side": "R",
-      "path": "Stem/B/stem_1B_45_R.glb"
+      "path": "Stem/B/stem_1B_45R.glb"
     },
     {
-      "id": "stem_1B_60_L",
+      "id": "stem_1B_60L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 60,
       "side": "L",
-      "path": "Stem/B/stem_1B_60_L.glb"
+      "path": "Stem/B/stem_1B_60L.glb"
     },
     {
-      "id": "stem_1B_60_R",
+      "id": "stem_1B_60R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 60,
       "side": "R",
-      "path": "Stem/B/stem_1B_60_R.glb"
+      "path": "Stem/B/stem_1B_60R.glb"
     },
     {
-      "id": "stem_1B_75_L",
+      "id": "stem_1B_75L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 75,
       "side": "L",
-      "path": "Stem/B/stem_1B_75_L.glb"
+      "path": "Stem/B/stem_1B_75L.glb"
     },
     {
-      "id": "stem_1B_75_R",
+      "id": "stem_1B_75R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 75,
       "side": "R",
-      "path": "Stem/B/stem_1B_75_R.glb"
+      "path": "Stem/B/stem_1B_75R.glb"
     },
     {
-      "id": "stem_1B_90_L",
+      "id": "stem_1B_90L",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 90,
       "side": "L",
-      "path": "Stem/B/stem_1B_90_L.glb"
+      "path": "Stem/B/stem_1B_90L.glb"
     },
     {
-      "id": "stem_1B_90_R",
+      "id": "stem_1B_90R",
       "kind": "stem",
       "group": "B",
       "len": 1,
       "angle": 90,
       "side": "R",
-      "path": "Stem/B/stem_1B_90_R.glb"
+      "path": "Stem/B/stem_1B_90R.glb"
+    },
+    {
+      "id": "stem_2B_0",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/B/stem_2B_0.glb"
+    },
+    {
+      "id": "stem_2B_15L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/B/stem_2B_15L.glb"
+    },
+    {
+      "id": "stem_2B_15R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/B/stem_2B_15R.glb"
+    },
+    {
+      "id": "stem_2B_30L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/B/stem_2B_30L.glb"
+    },
+    {
+      "id": "stem_2B_30R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/B/stem_2B_30R.glb"
+    },
+    {
+      "id": "stem_2B_45L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/B/stem_2B_45L.glb"
+    },
+    {
+      "id": "stem_2B_45R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/B/stem_2B_45R.glb"
+    },
+    {
+      "id": "stem_2B_60L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/B/stem_2B_60L.glb"
+    },
+    {
+      "id": "stem_2B_60R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/B/stem_2B_60R.glb"
+    },
+    {
+      "id": "stem_2B_75L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/B/stem_2B_75L.glb"
+    },
+    {
+      "id": "stem_2B_75R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/B/stem_2B_75R.glb"
+    },
+    {
+      "id": "stem_2B_90L",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/B/stem_2B_90L.glb"
+    },
+    {
+      "id": "stem_2B_90R",
+      "kind": "stem",
+      "group": "B",
+      "len": 2,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/B/stem_2B_90R.glb"
     },
     {
       "id": "stem_3B_0",
@@ -30792,112 +31281,346 @@ void main() {
       "path": "Stem/B/stem_3B_0.glb"
     },
     {
-      "id": "stem_3B_15_L",
+      "id": "stem_3B_15L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 15,
       "side": "L",
-      "path": "Stem/B/stem_3B_15_L.glb"
+      "path": "Stem/B/stem_3B_15L.glb"
     },
     {
-      "id": "stem_3B_15_R",
+      "id": "stem_3B_15R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 15,
       "side": "R",
-      "path": "Stem/B/stem_3B_15_R.glb"
+      "path": "Stem/B/stem_3B_15R.glb"
     },
     {
-      "id": "stem_3B_30_L",
+      "id": "stem_3B_30L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 30,
       "side": "L",
-      "path": "Stem/B/stem_3B_30_L.glb"
+      "path": "Stem/B/stem_3B_30L.glb"
     },
     {
-      "id": "stem_3B_30_R",
+      "id": "stem_3B_30R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 30,
       "side": "R",
-      "path": "Stem/B/stem_3B_30_R.glb"
+      "path": "Stem/B/stem_3B_30R.glb"
     },
     {
-      "id": "stem_3B_45_L",
+      "id": "stem_3B_45L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 45,
       "side": "L",
-      "path": "Stem/B/stem_3B_45_L.glb"
+      "path": "Stem/B/stem_3B_45L.glb"
     },
     {
-      "id": "stem_3B_45_R",
+      "id": "stem_3B_45R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 45,
       "side": "R",
-      "path": "Stem/B/stem_3B_45_R.glb"
+      "path": "Stem/B/stem_3B_45R.glb"
     },
     {
-      "id": "stem_3B_60_L",
+      "id": "stem_3B_60L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 60,
       "side": "L",
-      "path": "Stem/B/stem_3B_60_L.glb"
+      "path": "Stem/B/stem_3B_60L.glb"
     },
     {
-      "id": "stem_3B_60_R",
+      "id": "stem_3B_60R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 60,
       "side": "R",
-      "path": "Stem/B/stem_3B_60_R.glb"
+      "path": "Stem/B/stem_3B_60R.glb"
     },
     {
-      "id": "stem_3B_75_L",
+      "id": "stem_3B_75L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 75,
       "side": "L",
-      "path": "Stem/B/stem_3B_75_L.glb"
+      "path": "Stem/B/stem_3B_75L.glb"
     },
     {
-      "id": "stem_3B_75_R",
+      "id": "stem_3B_75R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 75,
       "side": "R",
-      "path": "Stem/B/stem_3B_75_R.glb"
+      "path": "Stem/B/stem_3B_75R.glb"
     },
     {
-      "id": "stem_3B_90_L",
+      "id": "stem_3B_90L",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 90,
       "side": "L",
-      "path": "Stem/B/stem_3B_90_L.glb"
+      "path": "Stem/B/stem_3B_90L.glb"
     },
     {
-      "id": "stem_3B_90_R",
+      "id": "stem_3B_90R",
       "kind": "stem",
       "group": "B",
       "len": 3,
       "angle": 90,
       "side": "R",
-      "path": "Stem/B/stem_3B_90_R.glb"
+      "path": "Stem/B/stem_3B_90R.glb"
+    },
+    {
+      "id": "stem_4B_0",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/B/stem_4B_0.glb"
+    },
+    {
+      "id": "stem_4B_15L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/B/stem_4B_15L.glb"
+    },
+    {
+      "id": "stem_4B_15R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/B/stem_4B_15R.glb"
+    },
+    {
+      "id": "stem_4B_30L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/B/stem_4B_30L.glb"
+    },
+    {
+      "id": "stem_4B_30R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/B/stem_4B_30R.glb"
+    },
+    {
+      "id": "stem_4B_45L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/B/stem_4B_45L.glb"
+    },
+    {
+      "id": "stem_4B_45R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/B/stem_4B_45R.glb"
+    },
+    {
+      "id": "stem_4B_60L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/B/stem_4B_60L.glb"
+    },
+    {
+      "id": "stem_4B_60R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/B/stem_4B_60R.glb"
+    },
+    {
+      "id": "stem_4B_75L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/B/stem_4B_75L.glb"
+    },
+    {
+      "id": "stem_4B_75R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/B/stem_4B_75R.glb"
+    },
+    {
+      "id": "stem_4B_90L",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/B/stem_4B_90L.glb"
+    },
+    {
+      "id": "stem_4B_90R",
+      "kind": "stem",
+      "group": "B",
+      "len": 4,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/B/stem_4B_90R.glb"
+    },
+    {
+      "id": "stem_5B_0",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 0,
+      "side": null,
+      "path": "Stem/B/stem_5B_0.glb"
+    },
+    {
+      "id": "stem_5B_15L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 15,
+      "side": "L",
+      "path": "Stem/B/stem_5B_15L.glb"
+    },
+    {
+      "id": "stem_5B_15R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 15,
+      "side": "R",
+      "path": "Stem/B/stem_5B_15R.glb"
+    },
+    {
+      "id": "stem_5B_30L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 30,
+      "side": "L",
+      "path": "Stem/B/stem_5B_30L.glb"
+    },
+    {
+      "id": "stem_5B_30R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 30,
+      "side": "R",
+      "path": "Stem/B/stem_5B_30R.glb"
+    },
+    {
+      "id": "stem_5B_45L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 45,
+      "side": "L",
+      "path": "Stem/B/stem_5B_45L.glb"
+    },
+    {
+      "id": "stem_5B_45R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 45,
+      "side": "R",
+      "path": "Stem/B/stem_5B_45R.glb"
+    },
+    {
+      "id": "stem_5B_60L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 60,
+      "side": "L",
+      "path": "Stem/B/stem_5B_60L.glb"
+    },
+    {
+      "id": "stem_5B_60R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 60,
+      "side": "R",
+      "path": "Stem/B/stem_5B_60R.glb"
+    },
+    {
+      "id": "stem_5B_75L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 75,
+      "side": "L",
+      "path": "Stem/B/stem_5B_75L.glb"
+    },
+    {
+      "id": "stem_5B_75R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 75,
+      "side": "R",
+      "path": "Stem/B/stem_5B_75R.glb"
+    },
+    {
+      "id": "stem_5B_90L",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 90,
+      "side": "L",
+      "path": "Stem/B/stem_5B_90L.glb"
+    },
+    {
+      "id": "stem_5B_90R",
+      "kind": "stem",
+      "group": "B",
+      "len": 5,
+      "angle": 90,
+      "side": "R",
+      "path": "Stem/B/stem_5B_90R.glb"
     },
     {
       "id": "c_connector",
@@ -30906,135 +31629,135 @@ void main() {
       "path": "Connector/c_connector.glb"
     },
     {
-      "id": "c_mum_leaf_a_l",
+      "id": "c_mum_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_mum_leaf_a_l.glb",
-      "display": "Mum Leaf A Left"
-    },
-    {
-      "id": "c_mum_leaf_a_r",
-      "kind": "conn",
-      "leaf": {
-        "flower": "mum",
-        "variant": "a",
-        "side": "r"
-      },
-      "path": "Leaf/Connector/c_mum_leaf_a_r.glb",
+      "path": "Leaf/Connector/c_mum_leaf_A_L.glb",
       "display": "Mum Leaf A Right"
     },
     {
-      "id": "c_mum_leaf_b_l",
+      "id": "c_mum_leaf_A_R",
+      "kind": "conn",
+      "leaf": {
+        "flower": "mum",
+        "variant": "a",
+        "side": "r"
+      },
+      "path": "Leaf/Connector/c_mum_leaf_A_R.glb",
+      "display": "Mum Leaf A Right"
+    },
+    {
+      "id": "c_mum_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_mum_leaf_b_l.glb",
-      "display": "Mum Leaf B Left"
-    },
-    {
-      "id": "c_mum_leaf_b_r",
-      "kind": "conn",
-      "leaf": {
-        "flower": "mum",
-        "variant": "b",
-        "side": "r"
-      },
-      "path": "Leaf/Connector/c_mum_leaf_b_r.glb",
+      "path": "Leaf/Connector/c_mum_leaf_B_L.glb",
       "display": "Mum Leaf B Right"
     },
     {
-      "id": "c_rose_leaf_a_l",
+      "id": "c_mum_leaf_B_R",
+      "kind": "conn",
+      "leaf": {
+        "flower": "mum",
+        "variant": "b",
+        "side": "r"
+      },
+      "path": "Leaf/Connector/c_mum_leaf_B_R.glb",
+      "display": "Mum Leaf B Right"
+    },
+    {
+      "id": "c_rose_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_rose_leaf_a_l.glb",
-      "display": "Rose Leaf A Left"
-    },
-    {
-      "id": "c_rose_leaf_a_r",
-      "kind": "conn",
-      "leaf": {
-        "flower": "rose",
-        "variant": "a",
-        "side": "r"
-      },
-      "path": "Leaf/Connector/c_rose_leaf_a_r.glb",
+      "path": "Leaf/Connector/c_rose_leaf_A_L.glb",
       "display": "Rose Leaf A Right"
     },
     {
-      "id": "c_rose_leaf_b_l",
+      "id": "c_rose_leaf_A_R",
+      "kind": "conn",
+      "leaf": {
+        "flower": "rose",
+        "variant": "a",
+        "side": "r"
+      },
+      "path": "Leaf/Connector/c_rose_leaf_A_R.glb",
+      "display": "Rose Leaf A Right"
+    },
+    {
+      "id": "c_rose_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_rose_leaf_b_l.glb",
-      "display": "Rose Leaf B Left"
-    },
-    {
-      "id": "c_rose_leaf_b_r",
-      "kind": "conn",
-      "leaf": {
-        "flower": "rose",
-        "variant": "b",
-        "side": "r"
-      },
-      "path": "Leaf/Connector/c_rose_leaf_b_r.glb",
+      "path": "Leaf/Connector/c_rose_leaf_B_L.glb",
       "display": "Rose Leaf B Right"
     },
     {
-      "id": "c_tulip_leaf_a_l",
+      "id": "c_rose_leaf_B_R",
+      "kind": "conn",
+      "leaf": {
+        "flower": "rose",
+        "variant": "b",
+        "side": "r"
+      },
+      "path": "Leaf/Connector/c_rose_leaf_B_R.glb",
+      "display": "Rose Leaf B Right"
+    },
+    {
+      "id": "c_tulip_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_a_l.glb",
-      "display": "Tulip Leaf A Left"
-    },
-    {
-      "id": "c_tulip_leaf_a_r",
-      "kind": "conn",
-      "leaf": {
-        "flower": "tulip",
-        "variant": "a",
-        "side": "r"
-      },
-      "path": "Leaf/Connector/c_tulip_leaf_a_r.glb",
+      "path": "Leaf/Connector/c_tulip_leaf_A_L.glb",
       "display": "Tulip Leaf A Right"
     },
     {
-      "id": "c_tulip_leaf_b_l",
+      "id": "c_tulip_leaf_A_R",
+      "kind": "conn",
+      "leaf": {
+        "flower": "tulip",
+        "variant": "a",
+        "side": "r"
+      },
+      "path": "Leaf/Connector/c_tulip_leaf_A_R.glb",
+      "display": "Tulip Leaf A Right"
+    },
+    {
+      "id": "c_tulip_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_b_l.glb",
-      "display": "Tulip Leaf B Left"
+      "path": "Leaf/Connector/c_tulip_leaf_B_L.glb",
+      "display": "Tulip Leaf B Right"
     },
     {
-      "id": "c_tulip_leaf_b_r",
+      "id": "c_tulip_leaf_B_R",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "b",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_b_r.glb",
+      "path": "Leaf/Connector/c_tulip_leaf_B_R.glb",
       "display": "Tulip Leaf B Right"
     },
     {
@@ -31070,19 +31793,19 @@ void main() {
       "display": "Tulip"
     },
     {
-      "id": "e_lotus_leaf_a",
+      "id": "e_lotus_leaf_A",
       "kind": "end",
       "type": "lotus-leaf",
       "leafVariant": "a",
-      "path": "Leaf/End/e_lotus_leaf_a.glb",
+      "path": "Leaf/End/e_lotus_leaf_A.glb",
       "display": "Lotus Leaf A"
     },
     {
-      "id": "e_lotus_leaf_b",
+      "id": "e_lotus_leaf_B",
       "kind": "end",
       "type": "lotus-leaf",
       "leafVariant": "b",
-      "path": "Leaf/End/e_lotus_leaf_b.glb",
+      "path": "Leaf/End/e_lotus_leaf_B.glb",
       "display": "Lotus Leaf B"
     }
   ];
@@ -31145,32 +31868,117 @@ void main() {
   scene.add(assembly);
   var assets = {};
   var gltfLoader = new GLTFLoader();
-  function parseMarkers(a, gltfScene, id) {
+  function parseMarkers(a, gltfScene, id2) {
     a.slots = [];
     gltfScene.updateMatrixWorld(true);
     gltfScene.traverse((node) => {
       const name = node.name.toLowerCase();
       if (/^stem_slot\d+$/.test(name) && node !== gltfScene) {
         a.slots.push({ matrix: node.matrix.clone(), index: parseInt(name.replace(/stem_slot/i, ""), 10) });
-      } else if (/e_slot/.test(name) && id.startsWith("stem_")) {
+      } else if (/e_slot/.test(name) && id2.startsWith("stem_")) {
         a.head = node.matrix.clone();
         a.headKind = "end";
-      } else if (/c_slot/.test(name) && id.startsWith("stem_")) {
+      } else if (/c_slot/.test(name) && id2.startsWith("stem_")) {
         a.head = node.matrix.clone();
         a.headKind = "conn";
-      } else if (/^stem_slot$/.test(name) && id.startsWith("c_")) {
+      } else if (/join_slot/.test(name) && id2.startsWith("stem_") && !a.head) {
+        const group = byId[id2]?.group;
+        if (group) {
+          a.head = node.matrix.clone();
+          a.headKind = group === "A" ? "end" : "conn";
+        }
+      } else if (/^stem_slot$/.test(name) && id2.startsWith("c_")) {
         a.out = node.matrix.clone();
       }
     });
     a.slots.sort((x, y) => x.index - y.index);
-    if (id.startsWith("stem_") && !a.head) {
+    if (id2.startsWith("pot_") && a.slots.length) calibratePotSlots(a, gltfScene);
+    if (id2.startsWith("stem_") && !a.head) {
       gltfScene.updateMatrixWorld(true);
       const bbox = new Box3().setFromObject(gltfScene);
       const c = bbox.getCenter(new Vector3());
       a.head = new Matrix4().setPosition(c.x, bbox.max.y, c.z);
       a.headSynthesized = true;
-      console.warn("parseMarkers: stem missing head marker, synthesized at bbox top:", id);
+      console.warn("parseMarkers: stem missing head marker, synthesized at bbox top:", id2);
     }
+  }
+  function calibratePotSlots(a, gltfScene) {
+    try {
+      gltfScene.updateMatrixWorld(true);
+      const cells = [];
+      const EPS = 8e-3, EPS2 = EPS * EPS;
+      const push2d = (x, z) => {
+        for (const c of cells) {
+          const dx = x - c.x, dz = z - c.z;
+          if (dx * dx + dz * dz < EPS2) {
+            c.x = (c.x * c.n + x) / (c.n + 1);
+            c.z = (c.z * c.n + z) / (c.n + 1);
+            c.n++;
+            return;
+          }
+        }
+        cells.push({ x, z, n: 1 });
+      };
+      gltfScene.traverse((node) => {
+        if (!/connect/i.test(node.name || "")) return;
+        let mesh = null;
+        node.traverse((o) => {
+          if (!mesh && o.isMesh) mesh = o;
+        });
+        if (!mesh) return;
+        const src = mesh.geometry;
+        const pos = src.attributes.position;
+        const idx = src.index;
+        if (!pos) return;
+        const triCount = idx ? idx.count / 3 : Math.floor(pos.count / 3);
+        for (let t = 0; t < triCount; t++) {
+          let i0, i1, i2;
+          if (idx) {
+            i0 = idx.getX(t * 3);
+            i1 = idx.getX(t * 3 + 1);
+            i2 = idx.getX(t * 3 + 2);
+          } else {
+            i0 = t * 3;
+            i1 = t * 3 + 1;
+            i2 = t * 3 + 2;
+          }
+          const wp = new Vector3(pos.getX(i0), pos.getY(i0), pos.getZ(i0)).applyMatrix4(mesh.matrixWorld);
+          const q0 = new Vector3(pos.getX(i1), pos.getY(i1), pos.getZ(i1)).applyMatrix4(mesh.matrixWorld);
+          const w2 = new Vector3(pos.getX(i2), pos.getY(i2), pos.getZ(i2)).applyMatrix4(mesh.matrixWorld);
+          push2d((wp.x + q0.x + w2.x) / 3, (wp.z + q0.z + w2.z) / 3);
+        }
+      });
+      if (!cells.length) return;
+      let maxShift = 0;
+      const shifts = [];
+      for (const s of a.slots) {
+        const p = decodeSlot(s.matrix);
+        let best = null, bestD2 = 0.06 * 0.06;
+        for (const c of cells) {
+          const dx = p.x - c.x, dz = p.z - c.z;
+          const d2 = dx * dx + dz * dz;
+          if (d2 < bestD2) {
+            bestD2 = d2;
+            best = c;
+          }
+        }
+        if (!best) return;
+        shifts.push({ s, dx: best.x - p.x, dz: best.z - p.z });
+        maxShift = Math.max(maxShift, Math.hypot(best.x - p.x, best.z - p.z));
+      }
+      if (maxShift < 2e-3) return;
+      for (const { s, dx, dz } of shifts) {
+        s.matrix = new Matrix4().makeTranslation(dx, 0, dz).multiply(s.matrix);
+      }
+      console.warn(`calibratePotSlots: ${id} — 杯座與標記偏差最高 ${(maxShift * 1e3).toFixed(1)}mm,已平移校正`);
+    } catch (e) {
+      console.warn("calibratePotSlots failed (使用原始標記):", e);
+    }
+  }
+  function decodeSlot(m) {
+    const t = new Vector3(), q = new Quaternion(), s = new Vector3();
+    m.decompose(t, q, s);
+    return { x: t.x, y: t.y, z: t.z, q, s };
   }
   var MODEL_BASE = "./models/";
   var httpModelMode = false;
@@ -31199,13 +32007,13 @@ void main() {
     const queue = [...ids];
     const workers = Array.from({ length: 10 }, async () => {
       while (queue.length) {
-        const id = queue.pop();
-        const def = byId[id];
+        const id2 = queue.pop();
+        const def = byId[id2];
         let gltf = null;
         if (httpModelMode) {
           for (let attempt = 0; attempt < 3 && !gltf; attempt++) {
             try {
-              gltf = await gltfLoader.loadAsync(MODEL_BASE + def.path);
+              gltf = await gltfLoader.loadAsync(MODEL_BASE + def.path + `?v=${MODEL_STAMP}`);
             } catch {
               console.warn("models/ fetch failed (attempt", attempt + 1, "):", def.path);
               if (attempt < 2) await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
@@ -31213,9 +32021,9 @@ void main() {
           }
         }
         if (!gltf) {
-          const b64 = window.__MODEL_DATA?.[id];
+          const b64 = window.__MODEL_DATA?.[id2];
           if (!b64) {
-            failed.push(id);
+            failed.push(id2);
             done++;
             continue;
           }
@@ -31223,23 +32031,23 @@ void main() {
           try {
             buf = await decodeModelB64(b64);
           } finally {
-            window.__MODEL_DATA[id] = null;
+            window.__MODEL_DATA[id2] = null;
           }
           gltf = await new Promise((res, rej) => gltfLoader.parse(buf, "", res, rej));
         }
         const a = { template: gltf.scene };
-        parseMarkers(a, gltf.scene, id);
+        parseMarkers(a, gltf.scene, id2);
         if (gltf.animations?.length) {
           a.clip = gltf.animations[0];
-          byId[id].anime = true;
+          byId[id2].anime = true;
         }
         gltf.scene.updateMatrixWorld(true);
         const bbox = new Box3().setFromObject(gltf.scene);
         a.bboxCenter = bbox.getCenter(new Vector3());
         a.bboxHalf = bbox.getSize(new Vector3()).multiplyScalar(0.475);
-        assets[id] = a;
+        assets[id2] = a;
         done++;
-        onProgress(done, ids.length, id);
+        onProgress(done, ids.length, id2);
       }
     });
     await Promise.all(workers);
@@ -31251,12 +32059,13 @@ void main() {
   }
   var piecePreviews = {};
   function repairMissingMarkers() {
-    for (const [id, a] of Object.entries(assets)) {
-      if (!id.startsWith("stem_")) continue;
+    const SIDE = { L: "L", R: "R" };
+    for (const [id2, a] of Object.entries(assets)) {
+      if (!id2.startsWith("stem_")) continue;
       if (a.head && !a.headSynthesized) continue;
-      const p = byId[id];
+      const p = byId[id2];
       if (!p || !p.side) continue;
-      const sibId = `stem_${p.len}${p.group}_${p.angle}_${p.side === "L" ? "R" : "L"}`;
+      const sibId = `stem_${p.len}${p.group}_${p.angle}${SIDE[p.side === "L" ? "R" : "L"]}`;
       const sib = assets[sibId];
       if (!sib?.head || sib.headSynthesized) continue;
       const t = new Vector3(), q = new Quaternion(), s = new Vector3();
@@ -31264,15 +32073,17 @@ void main() {
       const mirroredQuat = new Quaternion(q.x, -q.y, -q.z, q.w);
       a.head = new Matrix4().compose(new Vector3(-t.x, t.y, t.z), mirroredQuat, s);
       a.headSynthesized = false;
-      console.warn("repairMissingMarkers: repaired stem head from mirrored sibling:", id, "←", sibId);
+      console.warn("repairMissingMarkers: repaired stem head from mirrored sibling:", id2, "←", sibId);
     }
   }
   function makePiecePreviews() {
     const r2 = new WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     r2.setSize(160, 160);
     r2.setPixelRatio(1);
+    r2.toneMapping = ACESFilmicToneMapping;
+    r2.toneMappingExposure = renderer.toneMappingExposure;
     const s2 = new Scene();
-    s2.background = new Color("#20241f");
+    s2.background = scene.background.clone();
     s2.add(new HemisphereLight(16777215, 3620911, 1.7));
     const d = new DirectionalLight(16773853, 2.2);
     d.position.set(0.5, 1, 0.6);
@@ -31280,17 +32091,21 @@ void main() {
     const d2 = new DirectionalLight(13621480, 0.6);
     d2.position.set(-0.7, 0.3, -0.6);
     s2.add(d2);
-    const cam = new PerspectiveCamera(33, 1, 0.01, 10);
+    const cam = new PerspectiveCamera(camera.fov, 1, 0.01, 10);
+    const viewDir = camera.position.clone().sub(controls.target).normalize();
     for (const p of CATALOG.filter((x) => x.kind === "pot" || x.kind === "end" || x.kind === "conn" || x.kind === "stem")) {
       const obj = assets[p.id]?.template;
       if (!obj) continue;
       s2.add(obj);
       obj.updateMatrixWorld(true);
       const box = new Box3().setFromObject(obj);
+      const size = box.getSize(new Vector3());
       const c = box.getCenter(new Vector3());
-      const radius = Math.max(...box.getSize(new Vector3()).toArray()) * 0.5;
-      cam.position.copy(c).addScaledVector(new Vector3(0.55, 0.42, 0.72).normalize(), radius * 3.1);
-      cam.lookAt(c);
+      const r = Math.max(size.x, size.z, size.y * 0.9) * 0.55 + 0.05;
+      const dist = MathUtils.clamp(r * 2.9, 0.4, 2);
+      const focus = new Vector3(0, box.min.y + size.y * 0.42, 0);
+      cam.position.copy(focus).addScaledVector(viewDir, dist);
+      cam.lookAt(focus);
       r2.render(s2, cam);
       piecePreviews[p.id] = r2.domElement.toDataURL("image/png");
       s2.remove(obj);
@@ -31577,14 +32392,16 @@ void main() {
       potObj.updateMatrixWorld(true);
       const potMeshes = [];
       potObj.traverse((mo) => {
-        if (mo.isMesh && mo.geometry.boundsTree) {
-          potMeshes.push({ geom: mo.geometry, mw: mo.matrixWorld, name: mo.name });
-        }
+        if (mo.isMesh && mo.geometry.boundsTree) potMeshes.push(mo);
       });
-      lastPot = {
-        meshes: potMeshes.filter((m) => !/connect/i.test(m.name)),
-        bbox: new Box3().setFromObject(potObj)
-      };
+      const slotPts = (assets[state.pot]?.slots || []).map((s) => decompose(s.matrix).pos);
+      const testMeshes = [];
+      for (const mo of potMeshes) {
+        if (/connect/i.test(mo.name)) continue;
+        const g = potCollisionGeometry(state.pot, mo, slotPts);
+        if (g) testMeshes.push({ geom: g, mw: mo.matrixWorld, name: mo.name, mesh: mo });
+      }
+      lastPot = { meshes: testMeshes, bbox: new Box3().setFromObject(potObj) };
     }
     const record = (a, b, label) => {
       next.pairs.push({ a: { s: a.s, i: a.i }, b: label ? null : { s: b.s, i: b.i }, label });
@@ -31639,22 +32456,103 @@ void main() {
     attached: () => assembly.children.find((o) => o.userData.pieceId),
     kids: () => assembly.children.map((o) => ({ pieceId: o.userData.pieceId ?? null, i: o.userData.stepIndex ?? null, meshes: o.children?.length ?? o.isMesh })),
     assets: () => Object.keys(assets).length,
-    headOf: (id) => {
-      const h = assets[id]?.head;
+    headOf: (id2) => {
+      const h = assets[id2]?.head;
       if (!h) return null;
       const t = new Vector3(), q = new Quaternion(), v = new Vector3();
       h.decompose(t, q, v);
       return { pos: t.toArray().map((n) => +n.toFixed(4)), quat: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3), +q.w.toFixed(3)] };
     },
-    probe: (id) => {
-      const a = assets[id];
+    probe: (id2) => {
+      const a = assets[id2];
       let skinned = 0;
       a?.template?.traverse((o) => {
         if (o.isSkinnedMesh) skinned++;
       });
       return { exists: !!a, clip: !!a?.clip, skinned, dur: a?.clip?.duration?.toFixed?.(3), head: !!a?.head, headKind: a?.headKind ?? null, out: !!a?.out, slots: a?.slots?.length };
-    }
+    },
+    potProbe: () => {
+      const a = assets[state.pot];
+      const out = [];
+      if (!a) return out;
+      a.template.traverse((o) => {
+        if (o.isMesh) out.push({ name: o.name, bt: !!o.geometry.boundsTree, idx: !!o.geometry.index, verts: o.geometry.attributes.position?.count, min: o.geometry.boundingBox?.min.toArray?.().map((n) => +n.toFixed(3)) });
+      });
+      return out;
+    },
+    potGeomDebug: () => lastPotGeomDebug
   };
+  var potTestGeomCache = /* @__PURE__ */ new Map();
+  var JOINT_R2 = 0.03 * 0.03;
+  var lastPotGeomDebug = [];
+  function potCollisionGeometry(potId, mo, slotPtsRoot) {
+    const key = `${potId}:${mo.geometry?.uuid ?? "none"}`;
+    const cached = potTestGeomCache.get(key);
+    if (cached !== void 0) {
+      lastPotGeomDebug.push({ key, from: "cache", geom: cached.geom });
+      return cached.geom || mo.geometry;
+    }
+    let result = { geom: mo.geometry };
+    potTestGeomCache.set(key, result);
+    try {
+      const src = mo.geometry;
+      const pos = src.attributes.position;
+      if (!pos) {
+        lastPotGeomDebug.push({ key, from: "no-pos" });
+        return result.geom;
+      }
+      const idx = src.index;
+      mo.updateMatrixWorld(true);
+      const inv = mo.matrixWorld.clone().invert();
+      const local = slotPtsRoot.map((p) => p.clone().applyMatrix4(inv));
+      lastPotGeomDebug.push({ key, slotLocal: local.map((p) => [+p.x.toFixed(4), +p.y.toFixed(4), +p.z.toFixed(4)]), tri: idx ? idx.count / 3 : Math.floor(pos.count / 3), verts: pos.count, min: src.boundingBox?.min.toArray()?.map((n) => +n.toFixed(3)) });
+      const triCount = idx ? idx.count / 3 : Math.floor(pos.count / 3);
+      const keep = [];
+      let removed = 0;
+      for (let t = 0; t < triCount; t++) {
+        let i0, i1, i2;
+        if (idx) {
+          i0 = idx.getX(t * 3);
+          i1 = idx.getX(t * 3 + 1);
+          i2 = idx.getX(t * 3 + 2);
+        } else {
+          i0 = t * 3;
+          i1 = t * 3 + 1;
+          i2 = t * 3 + 2;
+        }
+        const ax = pos.getX(i0), ay = pos.getY(i0), az = pos.getZ(i0);
+        const bx = pos.getX(i1), by = pos.getY(i1), bz = pos.getZ(i1);
+        const cx = pos.getX(i2), cy = pos.getY(i2), cz = pos.getZ(i2);
+        const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3, mz = (az + bz + cz) / 3;
+        let joint = false;
+        for (const s of local) {
+          const dx = mx - s.x, dy = my - s.y, dz = mz - s.z;
+          if (dx * dx + dy * dy + dz * dz < JOINT_R2) {
+            joint = true;
+            break;
+          }
+        }
+        if (joint) {
+          removed++;
+          continue;
+        }
+        keep.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+      }
+      if (!removed) return result.geom;
+      if (!keep.length) {
+        result.geom = null;
+        return null;
+      }
+      const g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(new Float32Array(keep), 3));
+      g.computeVertexNormals();
+      g.computeBoundsTree();
+      result.geom = g;
+      return g;
+    } catch {
+      return result.geom;
+    }
+  }
   function rebuild() {
     assembly.traverse((o) => {
       if (o.isMesh) o.material?.dispose?.();
@@ -31918,11 +32816,12 @@ void main() {
     specimen.hidden = true;
   }
   var SIDE_EN = { L: "L", R: "R" };
+  var LEN_EN = { 1: "Short", 2: "Medium", 3: "Long", 4: "Extra Long", 5: "Extra Long+" };
   function pieceDisplayName(p) {
     if (p.kind === "pot") return `Pot ${p.id.slice(4)}`;
     if (p.kind === "stem") {
       const ang = p.angle === 0 ? "Straight" : `${p.angle}°${SIDE_EN[p.side]}`;
-      return `Type-${p.group} Stem (${p.len === 1 ? "Short" : "Long"}) ${ang}`;
+      return `Type-${p.group} Stem (${LEN_EN[p.len] || `Len ${p.len}`}) ${ang}`;
     }
     if (p.kind === "conn") {
       if (!p.leaf) return "Plain Connector";
@@ -31932,6 +32831,38 @@ void main() {
   }
   var selectedSlot = -1;
   var activeChainStep = -1;
+  var pendingPotId = null;
+  function applyPotSwitch(potId) {
+    state.pot = potId;
+    state.slots = [];
+    selectedSlot = -1;
+    activeChainStep = -1;
+    $("#secBuilder").hidden = true;
+    saveState();
+    rebuild();
+    renderPotSelect();
+    renderSlotRow();
+  }
+  function showPotConfirm() {
+    $("#confirmModal").hidden = false;
+    $("#btnConfirmOk").focus();
+  }
+  function closePotConfirm() {
+    pendingPotId = null;
+    $("#confirmModal").hidden = true;
+  }
+  $("#btnConfirmOk").onclick = () => {
+    const target = pendingPotId;
+    closePotConfirm();
+    if (target) applyPotSwitch(target);
+  };
+  $("#btnConfirmCancel").onclick = closePotConfirm;
+  $("#confirmModal").addEventListener("click", (ev) => {
+    if (ev.target.id === "confirmModal") closePotConfirm();
+  });
+  addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !$("#confirmModal").hidden) closePotConfirm();
+  });
   var potLabel = (p) => `Pot ${p.id.slice(4)}`;
   var potSlotCount = (p) => assets[p.id]?.slots.length ?? "?";
   function renderPotSelect() {
@@ -31962,15 +32893,16 @@ void main() {
       b.append(img, name, meta);
       b.onclick = () => {
         const changed = state.pot !== p.id;
-        if (changed) {
-          state.pot = p.id;
-          state.slots = [];
-          selectedSlot = -1;
-          $("#secBuilder").hidden = true;
-          saveState();
-          rebuild();
-        }
         closePotMenu();
+        if (changed) {
+          const hasBuild = state.slots.some((s) => s?.length);
+          if (hasBuild) {
+            pendingPotId = p.id;
+            showPotConfirm();
+          } else {
+            applyPotSwitch(p.id);
+          }
+        }
         renderPotSelect();
         renderSlotRow();
       };
@@ -32098,6 +33030,25 @@ void main() {
     if (p) st.v = p.id;
     return p;
   }
+  function fallbackLen(st) {
+    const lens = [...new Set(CATALOG.filter((x) => x.kind === "stem").map((x) => x.len))].sort((a, b) => a - b);
+    let best = null, bestD = 1e9, bestPiece = null;
+    for (const L of lens) {
+      const cand = stemPieceFor(st.group, L, st.angle, st.side);
+      const d = Math.abs(L - st.len);
+      if (cand && d < bestD) {
+        best = L;
+        bestD = d;
+        bestPiece = cand;
+      }
+    }
+    if (bestPiece) {
+      st.len = best;
+      st.v = bestPiece.id;
+      return true;
+    }
+    return false;
+  }
   function migrateSlots() {
     state.slots = (state.slots || []).map((steps) => Array.isArray(steps) ? steps.filter((st) => st && st.v) : []).filter((steps) => Array.isArray(steps));
     for (const steps of state.slots) for (const st of steps) {
@@ -32113,7 +33064,7 @@ void main() {
         }
       }
       if (!byId[st.v]) {
-        const m = /^stem_([13])([AB])_(\d+)(?:_?)([LR])?/i.exec(st.v || "");
+        const m = /^stem_([1-5])([AB])_(\d+)(?:_?)([LR])?/i.exec(st.v || "");
         if (m) {
           st.group = m[2].toUpperCase();
           st.len = +m[1];
@@ -32435,14 +33386,14 @@ void main() {
         };
         body.appendChild(ctlRow(
           "Height",
-          0,
           1,
+          5,
           1,
-          st.len === 1 ? 0 : 1,
-          (val) => val ? "Long" : "Short",
+          st.len,
+          (val) => LEN_EN[val] || `Len ${val}`,
           (val) => {
-            st.len = val ? 3 : 1;
-            resolveStem(st);
+            st.len = val;
+            resolveStem(st) || fallbackLen(st);
             updateStemLabel();
             replaceChain(selectedSlot);
             saveState();
@@ -32827,9 +33778,9 @@ void main() {
     const fill = $("#loadingFill");
     const msg = $("#loadingMsg");
     await detectModelMode();
-    await loadAll((done, total, id) => {
+    await loadAll((done, total, id2) => {
       fill.style.width = `${done / total * 100}%`;
-      msg.textContent = `Loading parts ${done}/${total} — ${id}`;
+      msg.textContent = `Loading parts ${done}/${total} — ${id2}`;
     });
     repairMissingMarkers();
     makePiecePreviews();

@@ -275,7 +275,7 @@ body {
 }
 .pot-item:hover { background: #efe9db; }
 .pot-item[aria-selected="true"] { background: #e0ecd8; box-shadow: inset 0 0 0 2px var(--moss); }
-.pot-item .pot-item-thumb { width: 104px; height: 76px; border-radius: 3px; object-fit: contain; background: #20241f; }
+.pot-item .pot-item-thumb { width: 104px; height: 76px; border-radius: 3px; object-fit: cover; background: transparent; }
 .pot-item .name { font-size: 12px; font-weight: 600; color: var(--ink); }
 .pot-item .meta { font-size: 10px; color: var(--ink-soft); }
 
@@ -400,3 +400,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------- confirm dialog (pot switch) ---------- */
+#confirmModal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(13, 15, 12, .55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#confirmModal[hidden] { display: none; }
+.confirm-text { margin: 0 0 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.confirm-actions { display: flex; gap: 10px; }
+.confirm-actions .solid-btn { flex: 1; }
+.confirm-actions .solid-btn.cancel { background: var(--porcelain-soft); color: var(--ink); border: 1px solid var(--hairline); }
+.confirm-actions .solid-btn.cancel:hover { background: var(--hairline); }

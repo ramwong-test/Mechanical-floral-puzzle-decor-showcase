@@ -30410,7 +30410,7 @@ void main() {
   }
 
   // catalog.js
-  var MODEL_STAMP = "2026-12-07T03:56:53.682Z";
+  var MODEL_STAMP = "2026-12-09T16:47:59.669Z";
   var CATALOG = [
     {
       "id": "pot_1",
@@ -31623,189 +31623,189 @@ void main() {
       "path": "Stem/B/stem_5B_90R.glb"
     },
     {
-      "id": "c_connector",
+      "id": "connector",
       "kind": "conn",
       "leaf": null,
-      "path": "Connector/c_connector.glb"
+      "path": "Connector/connector.glb"
     },
     {
-      "id": "c_mum_leaf_A_L",
+      "id": "mum_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_mum_leaf_A_L.glb",
+      "path": "Leaf/Connector/mum_leaf_A_L.glb",
       "display": "Mum Leaf A Right"
     },
     {
-      "id": "c_mum_leaf_A_R",
+      "id": "mum_leaf_A_R",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "a",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_mum_leaf_A_R.glb",
+      "path": "Leaf/Connector/mum_leaf_A_R.glb",
       "display": "Mum Leaf A Right"
     },
     {
-      "id": "c_mum_leaf_B_L",
+      "id": "mum_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_mum_leaf_B_L.glb",
+      "path": "Leaf/Connector/mum_leaf_B_L.glb",
       "display": "Mum Leaf B Right"
     },
     {
-      "id": "c_mum_leaf_B_R",
+      "id": "mum_leaf_B_R",
       "kind": "conn",
       "leaf": {
         "flower": "mum",
         "variant": "b",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_mum_leaf_B_R.glb",
+      "path": "Leaf/Connector/mum_leaf_B_R.glb",
       "display": "Mum Leaf B Right"
     },
     {
-      "id": "c_rose_leaf_A_L",
+      "id": "rose_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_rose_leaf_A_L.glb",
+      "path": "Leaf/Connector/rose_leaf_A_L.glb",
       "display": "Rose Leaf A Right"
     },
     {
-      "id": "c_rose_leaf_A_R",
+      "id": "rose_leaf_A_R",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "a",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_rose_leaf_A_R.glb",
+      "path": "Leaf/Connector/rose_leaf_A_R.glb",
       "display": "Rose Leaf A Right"
     },
     {
-      "id": "c_rose_leaf_B_L",
+      "id": "rose_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_rose_leaf_B_L.glb",
+      "path": "Leaf/Connector/rose_leaf_B_L.glb",
       "display": "Rose Leaf B Right"
     },
     {
-      "id": "c_rose_leaf_B_R",
+      "id": "rose_leaf_B_R",
       "kind": "conn",
       "leaf": {
         "flower": "rose",
         "variant": "b",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_rose_leaf_B_R.glb",
+      "path": "Leaf/Connector/rose_leaf_B_R.glb",
       "display": "Rose Leaf B Right"
     },
     {
-      "id": "c_tulip_leaf_A_L",
+      "id": "tulip_leaf_A_L",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "a",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_A_L.glb",
+      "path": "Leaf/Connector/tulip_leaf_A_L.glb",
       "display": "Tulip Leaf A Right"
     },
     {
-      "id": "c_tulip_leaf_A_R",
+      "id": "tulip_leaf_A_R",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "a",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_A_R.glb",
+      "path": "Leaf/Connector/tulip_leaf_A_R.glb",
       "display": "Tulip Leaf A Right"
     },
     {
-      "id": "c_tulip_leaf_B_L",
+      "id": "tulip_leaf_B_L",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "b",
         "side": "l"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_B_L.glb",
+      "path": "Leaf/Connector/tulip_leaf_B_L.glb",
       "display": "Tulip Leaf B Right"
     },
     {
-      "id": "c_tulip_leaf_B_R",
+      "id": "tulip_leaf_B_R",
       "kind": "conn",
       "leaf": {
         "flower": "tulip",
         "variant": "b",
         "side": "r"
       },
-      "path": "Leaf/Connector/c_tulip_leaf_B_R.glb",
+      "path": "Leaf/Connector/tulip_leaf_B_R.glb",
       "display": "Tulip Leaf B Right"
     },
     {
-      "id": "e_lotus_anime",
+      "id": "Lotus_anime_web",
       "kind": "end",
       "type": "flower",
       "flower": "lotus",
-      "path": "Flower/e_lotus_anime.glb",
+      "path": "Flower/Lotus_anime_web.glb",
       "display": "Lotus"
     },
     {
-      "id": "e_mum_anime",
+      "id": "Mum_anime_web",
       "kind": "end",
       "type": "flower",
       "flower": "mum",
-      "path": "Flower/e_mum_anime.glb",
+      "path": "Flower/Mum_anime_web.glb",
       "display": "Mum"
     },
     {
-      "id": "e_rose_anime",
+      "id": "Rose_anime_web",
       "kind": "end",
       "type": "flower",
       "flower": "rose",
-      "path": "Flower/e_rose_anime.glb",
+      "path": "Flower/Rose_anime_web.glb",
       "display": "Rose"
     },
     {
-      "id": "e_tulip_a_anime",
+      "id": "Tulip_anime_web",
       "kind": "end",
       "type": "flower",
       "flower": "tulip",
-      "path": "Flower/e_tulip_a_anime.glb",
+      "path": "Flower/Tulip_anime_web.glb",
       "display": "Tulip"
     },
     {
-      "id": "e_lotus_leaf_A",
+      "id": "lotus_leaf_A",
       "kind": "end",
       "type": "lotus-leaf",
       "leafVariant": "a",
-      "path": "Leaf/End/e_lotus_leaf_A.glb",
+      "path": "Leaf/End/lotus_leaf_A.glb",
       "display": "Lotus Leaf A"
     },
     {
-      "id": "e_lotus_leaf_B",
+      "id": "lotus_leaf_B",
       "kind": "end",
       "type": "lotus-leaf",
       "leafVariant": "b",
-      "path": "Leaf/End/e_lotus_leaf_B.glb",
+      "path": "Leaf/End/lotus_leaf_B.glb",
       "display": "Lotus Leaf B"
     }
   ];
@@ -33049,10 +33049,25 @@ void main() {
     }
     return false;
   }
+  function remapPieceId(oldId) {
+    if (byId[oldId]) return oldId;
+    let m;
+    if (m = /^e_(tulip|mum|rose|lotus)_anime$/i.exec(oldId))
+      return CATALOG.find((x) => x.kind === "end" && x.type === "flower" && x.flower === m[1].toLowerCase())?.id;
+    if (m = /^e_lotus_leaf_(a|b)$/i.exec(oldId))
+      return CATALOG.find((x) => x.kind === "end" && x.type === "lotus-leaf" && x.leafVariant === m[1].toLowerCase())?.id;
+    if (/^c_connector$/i.test(oldId)) return plainId();
+    if (m = /^c_(tulip|mum|rose)_leaf_(a|b)_(l|r)$/i.exec(oldId))
+      return leafConnPiece(m[1].toLowerCase(), m[2].toLowerCase(), m[3].toLowerCase())?.id;
+    return oldId;
+  }
   function migrateSlots() {
     state.slots = (state.slots || []).map((steps) => Array.isArray(steps) ? steps.filter((st) => st && st.v) : []).filter((steps) => Array.isArray(steps));
     for (const steps of state.slots) for (const st of steps) {
-      if (st.k !== "stem") continue;
+      if (st.k !== "stem") {
+        st.v = remapPieceId(st.v);
+        continue;
+      }
       if (!st.group) {
         const p = byId[st.v];
         if (p) {
@@ -33093,9 +33108,10 @@ void main() {
   function leafConnPiece(flower, variant, side) {
     return CATALOG.find((x) => x.kind === "conn" && x.leaf && x.leaf.flower === flower && x.leaf.variant === variant && x.leaf.side === side);
   }
+  var plainId = () => CATALOG.find((x) => x.kind === "conn" && !x.leaf)?.id;
   function connSwapOptions() {
     const list = [];
-    const plain = byId["c_connector"];
+    const plain = byId[plainId()];
     if (plain) list.push({ ...plain, menuLabel: "Plain connector" });
     [["mum", "Mum leaf"], ["rose", "Rose leaf"], ["tulip", "Tulip leaf"]].forEach(([f, label]) => {
       const p = leafConnPiece(f, "a", "l");
@@ -33106,7 +33122,7 @@ void main() {
     return list;
   }
   function leafOptions() {
-    return connSwapOptions().filter((x) => x.id !== "c_connector");
+    return connSwapOptions().filter((x) => x.id !== plainId());
   }
   var flowerOptions = () => CATALOG.filter((x) => x.kind === "end" && x.type === "flower");
   var pieceMenu = $("#pieceMenu");
@@ -33223,7 +33239,7 @@ void main() {
     });
     make("Stem", () => {
       setStemGroup(last, "B");
-      addStep(steps.length, { k: "conn", v: "c_connector", s: 0 });
+      addStep(steps.length, { k: "conn", v: plainId(), s: 0 });
       addStep(steps.length, newStem("A", 1, 0, null));
       renderBuilder();
     });

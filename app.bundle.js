@@ -31887,7 +31887,7 @@ void main() {
           a.head = node.matrix.clone();
           a.headKind = group === "A" ? "end" : "conn";
         }
-      } else if (/^stem_slot$/.test(name) && id2.startsWith("c_")) {
+      } else if (/^stem_slot$/.test(name) && byId[id2]?.kind === "conn") {
         a.out = node.matrix.clone();
       }
     });

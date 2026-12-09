@@ -4628,8 +4628,8 @@
       _childaddedEvent.child = null;
       return this;
     }
-    getObjectById(id2) {
-      return this.getObjectByProperty("id", id2);
+    getObjectById(id) {
+      return this.getObjectByProperty("id", id);
     }
     getObjectByName(name) {
       return this.getObjectByProperty("name", name);
@@ -11337,8 +11337,8 @@
     }
   }
   var SingleUniform = class {
-    constructor(id2, activeInfo, addr) {
-      this.id = id2;
+    constructor(id, activeInfo, addr) {
+      this.id = id;
       this.addr = addr;
       this.cache = [];
       this.type = activeInfo.type;
@@ -11346,8 +11346,8 @@
     }
   };
   var PureArrayUniform = class {
-    constructor(id2, activeInfo, addr) {
-      this.id = id2;
+    constructor(id, activeInfo, addr) {
+      this.id = id;
       this.addr = addr;
       this.cache = [];
       this.type = activeInfo.type;
@@ -11356,8 +11356,8 @@
     }
   };
   var StructuredUniform = class {
-    constructor(id2) {
-      this.id = id2;
+    constructor(id) {
+      this.id = id;
       this.seq = [];
       this.map = {};
     }
@@ -11379,17 +11379,17 @@
     RePathPart.lastIndex = 0;
     while (true) {
       const match = RePathPart.exec(path), matchEnd = RePathPart.lastIndex;
-      let id2 = match[1];
+      let id = match[1];
       const idIsIndex = match[2] === "]", subscript = match[3];
-      if (idIsIndex) id2 = id2 | 0;
+      if (idIsIndex) id = id | 0;
       if (subscript === void 0 || subscript === "[" && matchEnd + 2 === pathLength) {
-        addUniform(container, subscript === void 0 ? new SingleUniform(id2, activeInfo, addr) : new PureArrayUniform(id2, activeInfo, addr));
+        addUniform(container, subscript === void 0 ? new SingleUniform(id, activeInfo, addr) : new PureArrayUniform(id, activeInfo, addr));
         break;
       } else {
         const map = container.map;
-        let next = map[id2];
+        let next = map[id];
         if (next === void 0) {
-          next = new StructuredUniform(id2);
+          next = new StructuredUniform(id);
           addUniform(container, next);
         }
         container = next;
@@ -13451,8 +13451,8 @@
     function onMaterialDispose(event) {
       const material = event.target;
       material.removeEventListener("dispose", onMaterialDispose);
-      for (const id2 in _materialCache) {
-        const cache = _materialCache[id2];
+      for (const id in _materialCache) {
+        const cache = _materialCache[id];
         const uuid = event.target.uuid;
         if (uuid in cache) {
           const shadowMaterial = cache[uuid];
@@ -13735,16 +13735,16 @@
     setCullFace(CullFaceBack);
     enable(gl.CULL_FACE);
     setBlending(NoBlending);
-    function enable(id2) {
-      if (enabledCapabilities[id2] !== true) {
-        gl.enable(id2);
-        enabledCapabilities[id2] = true;
+    function enable(id) {
+      if (enabledCapabilities[id] !== true) {
+        gl.enable(id);
+        enabledCapabilities[id] = true;
       }
     }
-    function disable(id2) {
-      if (enabledCapabilities[id2] !== false) {
-        gl.disable(id2);
-        enabledCapabilities[id2] = false;
+    function disable(id) {
+      if (enabledCapabilities[id] !== false) {
+        gl.disable(id);
+        enabledCapabilities[id] = false;
       }
     }
     function bindFramebuffer(target, framebuffer) {
@@ -16814,8 +16814,8 @@ void main() {
       delete updateList[uniformsGroup.id];
     }
     function dispose() {
-      for (const id2 in buffers) {
-        gl.deleteBuffer(buffers[id2]);
+      for (const id in buffers) {
+        gl.deleteBuffer(buffers[id]);
       }
       allocatedBindingPoints = [];
       buffers = {};
@@ -31868,41 +31868,41 @@ void main() {
   scene.add(assembly);
   var assets = {};
   var gltfLoader = new GLTFLoader();
-  function parseMarkers(a, gltfScene, id2) {
+  function parseMarkers(a, gltfScene, id) {
     a.slots = [];
     gltfScene.updateMatrixWorld(true);
     gltfScene.traverse((node) => {
       const name = node.name.toLowerCase();
       if (/^stem_slot\d+$/.test(name) && node !== gltfScene) {
         a.slots.push({ matrix: node.matrix.clone(), index: parseInt(name.replace(/stem_slot/i, ""), 10) });
-      } else if (/e_slot/.test(name) && id2.startsWith("stem_")) {
+      } else if (/e_slot/.test(name) && id.startsWith("stem_")) {
         a.head = node.matrix.clone();
         a.headKind = "end";
-      } else if (/c_slot/.test(name) && id2.startsWith("stem_")) {
+      } else if (/c_slot/.test(name) && id.startsWith("stem_")) {
         a.head = node.matrix.clone();
         a.headKind = "conn";
-      } else if (/join_slot/.test(name) && id2.startsWith("stem_") && !a.head) {
-        const group = byId[id2]?.group;
+      } else if (/join_slot/.test(name) && id.startsWith("stem_") && !a.head) {
+        const group = byId[id]?.group;
         if (group) {
           a.head = node.matrix.clone();
           a.headKind = group === "A" ? "end" : "conn";
         }
-      } else if (/^stem_slot$/.test(name) && byId[id2]?.kind === "conn") {
+      } else if (/^stem_slot$/.test(name) && byId[id]?.kind === "conn") {
         a.out = node.matrix.clone();
       }
     });
     a.slots.sort((x, y) => x.index - y.index);
-    if (id2.startsWith("pot_") && a.slots.length) calibratePotSlots(a, gltfScene);
-    if (id2.startsWith("stem_") && !a.head) {
+    if (id.startsWith("pot_") && a.slots.length) calibratePotSlots(a, gltfScene, id);
+    if (id.startsWith("stem_") && !a.head) {
       gltfScene.updateMatrixWorld(true);
       const bbox = new Box3().setFromObject(gltfScene);
       const c = bbox.getCenter(new Vector3());
       a.head = new Matrix4().setPosition(c.x, bbox.max.y, c.z);
       a.headSynthesized = true;
-      console.warn("parseMarkers: stem missing head marker, synthesized at bbox top:", id2);
+      console.warn("parseMarkers: stem missing head marker, synthesized at bbox top:", id);
     }
   }
-  function calibratePotSlots(a, gltfScene) {
+  function calibratePotSlots(a, gltfScene, id) {
     try {
       gltfScene.updateMatrixWorld(true);
       const cells = [];
@@ -32007,8 +32007,8 @@ void main() {
     const queue = [...ids];
     const workers = Array.from({ length: 10 }, async () => {
       while (queue.length) {
-        const id2 = queue.pop();
-        const def = byId[id2];
+        const id = queue.pop();
+        const def = byId[id];
         let gltf = null;
         if (httpModelMode) {
           for (let attempt = 0; attempt < 3 && !gltf; attempt++) {
@@ -32021,9 +32021,9 @@ void main() {
           }
         }
         if (!gltf) {
-          const b64 = window.__MODEL_DATA?.[id2];
+          const b64 = window.__MODEL_DATA?.[id];
           if (!b64) {
-            failed.push(id2);
+            failed.push(id);
             done++;
             continue;
           }
@@ -32031,23 +32031,23 @@ void main() {
           try {
             buf = await decodeModelB64(b64);
           } finally {
-            window.__MODEL_DATA[id2] = null;
+            window.__MODEL_DATA[id] = null;
           }
           gltf = await new Promise((res, rej) => gltfLoader.parse(buf, "", res, rej));
         }
         const a = { template: gltf.scene };
-        parseMarkers(a, gltf.scene, id2);
+        parseMarkers(a, gltf.scene, id);
         if (gltf.animations?.length) {
           a.clip = gltf.animations[0];
-          byId[id2].anime = true;
+          byId[id].anime = true;
         }
         gltf.scene.updateMatrixWorld(true);
         const bbox = new Box3().setFromObject(gltf.scene);
         a.bboxCenter = bbox.getCenter(new Vector3());
         a.bboxHalf = bbox.getSize(new Vector3()).multiplyScalar(0.475);
-        assets[id2] = a;
+        assets[id] = a;
         done++;
-        onProgress(done, ids.length, id2);
+        onProgress(done, ids.length, id);
       }
     });
     await Promise.all(workers);
@@ -32060,10 +32060,10 @@ void main() {
   var piecePreviews = {};
   function repairMissingMarkers() {
     const SIDE = { L: "L", R: "R" };
-    for (const [id2, a] of Object.entries(assets)) {
-      if (!id2.startsWith("stem_")) continue;
+    for (const [id, a] of Object.entries(assets)) {
+      if (!id.startsWith("stem_")) continue;
       if (a.head && !a.headSynthesized) continue;
-      const p = byId[id2];
+      const p = byId[id];
       if (!p || !p.side) continue;
       const sibId = `stem_${p.len}${p.group}_${p.angle}${SIDE[p.side === "L" ? "R" : "L"]}`;
       const sib = assets[sibId];
@@ -32073,7 +32073,7 @@ void main() {
       const mirroredQuat = new Quaternion(q.x, -q.y, -q.z, q.w);
       a.head = new Matrix4().compose(new Vector3(-t.x, t.y, t.z), mirroredQuat, s);
       a.headSynthesized = false;
-      console.warn("repairMissingMarkers: repaired stem head from mirrored sibling:", id2, "←", sibId);
+      console.warn("repairMissingMarkers: repaired stem head from mirrored sibling:", id, "←", sibId);
     }
   }
   function makePiecePreviews() {
@@ -32456,15 +32456,15 @@ void main() {
     attached: () => assembly.children.find((o) => o.userData.pieceId),
     kids: () => assembly.children.map((o) => ({ pieceId: o.userData.pieceId ?? null, i: o.userData.stepIndex ?? null, meshes: o.children?.length ?? o.isMesh })),
     assets: () => Object.keys(assets).length,
-    headOf: (id2) => {
-      const h = assets[id2]?.head;
+    headOf: (id) => {
+      const h = assets[id]?.head;
       if (!h) return null;
       const t = new Vector3(), q = new Quaternion(), v = new Vector3();
       h.decompose(t, q, v);
       return { pos: t.toArray().map((n) => +n.toFixed(4)), quat: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3), +q.w.toFixed(3)] };
     },
-    probe: (id2) => {
-      const a = assets[id2];
+    probe: (id) => {
+      const a = assets[id];
       let skinned = 0;
       a?.template?.traverse((o) => {
         if (o.isSkinnedMesh) skinned++;
@@ -33794,9 +33794,9 @@ void main() {
     const fill = $("#loadingFill");
     const msg = $("#loadingMsg");
     await detectModelMode();
-    await loadAll((done, total, id2) => {
+    await loadAll((done, total, id) => {
       fill.style.width = `${done / total * 100}%`;
-      msg.textContent = `Loading parts ${done}/${total} — ${id2}`;
+      msg.textContent = `Loading parts ${done}/${total} — ${id}`;
     });
     repairMissingMarkers();
     makePiecePreviews();
